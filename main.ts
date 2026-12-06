@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // Best AI Video Formula for Animation entry: a compact, repeatable formula
@@ -22,4 +22,11 @@ const OUTPUT_FILE = join(OUTPUT_DIR, "entry.txt");
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
 writeFileSync(OUTPUT_FILE, FORMULA, "utf8");
+
+// Verify the write: read the file back and refuse to report success
+// unless its bytes are exactly the formula validated above.
+const written = readFileSync(OUTPUT_FILE, "utf8");
+if (written !== FORMULA) {
+  throw new Error("Wrote entry.txt but its content differs from FORMULA.");
+}
 console.log(FORMULA);
